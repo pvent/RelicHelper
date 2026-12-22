@@ -1,7 +1,7 @@
-## Interface: 20504
+## Interface: 20503
 ## Title: RelicHelper
 ## Notes: Automated sequence tracker for Ogri'la "The Relic's Emanation" daily quest.
 ## Author: Clunker
-## Version: 1.0.0
+## Version: 1.0.1
 
 RelicHelper.lua

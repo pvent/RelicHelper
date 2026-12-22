@@ -181,7 +181,10 @@ end
 
 -- Arrow Key Press Handler
 frame:SetScript("OnKeyDown", function(self, key)
-    if not CheckZone() then return end
+    if not CheckZone() then
+        self:SetPropagateKeyboardInput(true)
+        return
+    end
     
     if key == "UP" then
         RecordNode(1)
@@ -242,8 +245,6 @@ eventHandler:RegisterEvent("ZONE_CHANGED")
 eventHandler:RegisterEvent("ZONE_CHANGED_NEW_AREA")
 eventHandler:RegisterEvent("GOSSIP_SHOW")
 eventHandler:RegisterEvent("ITEM_TEXT_BEGIN")
-eventHandler:RegisterEvent("UNIT_SPELLCAST_SUCCEEDED")
-eventHandler:RegisterEvent("COMBAT_LOG_EVENT_UNFILTERED")
 
 eventHandler:SetScript("OnEvent", function(self, event, ...)
     if event == "PLAYER_ENTERING_WORLD" or event == "ZONE_CHANGED" or event == "ZONE_CHANGED_NEW_AREA" then
@@ -279,6 +280,10 @@ SlashCmdList["RELICHELPER"] = function(msg)
     msg = msg:lower():trim()
     if msg == "debug" then
         debugMode = not debugMode
+        -- Only listen to these high-volume events while debugging
+        local toggle = debugMode and eventHandler.RegisterEvent or eventHandler.UnregisterEvent
+        toggle(eventHandler, "UNIT_SPELLCAST_SUCCEEDED")
+        toggle(eventHandler, "COMBAT_LOG_EVENT_UNFILTERED")
         print("|cff00ff00[RelicHelper]|r Debug mode set to: " .. tostring(debugMode))
     elseif msg == "next" or msg == "n" then
         AdvanceStep()
